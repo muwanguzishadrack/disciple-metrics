@@ -4,6 +4,7 @@ import * as React from 'react'
 import { format } from 'date-fns'
 import { Calendar as CalendarIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { isReportDay } from '@/components/pga/report-days'
 import { Button } from '@/components/ui/button'
 import dynamic from 'next/dynamic'
 import {
@@ -65,7 +66,7 @@ export function DatePicker({
             onChange?.(date)
             setOpen(false)
           }}
-          disabled={(date) => date.getDay() !== 0}
+          disabled={(date) => !isReportDay(date)}
         />
       </PopoverContent>
     </Popover>
